@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tech Lords Banner</title>
+<style>
+  :root{
+    --green:#00ff8d; --red:#ff2a4d; --cyan:#19f3ff; --white:#f5f5f5; --violet:#a855ff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:#02060a;
+    display:flex;align-items:center;justify-content:center;
+    min-height:100vh;padding:24px;
+    font-family:"Courier New",ui-monospace,monospace;
+    overflow-x:hidden;
+  }
+  #rain{position:fixed;inset:0;z-index:0;opacity:.35}
+  body::before{ /* aurora glow */
+    content:"";position:fixed;inset:-20%;z-index:0;
+    background:
+      radial-gradient(40% 40% at 20% 30%,rgba(0,255,141,.07),transparent 70%),
+      radial-gradient(40% 40% at 80% 25%,rgba(255,42,77,.07),transparent 70%),
+      radial-gradient(45% 45% at 50% 85%,rgba(25,243,255,.06),transparent 70%);
+    animation:drift 14s ease-in-out infinite alternate;
+  }
+  @keyframes drift{to{transform:translate(4%,-3%) scale(1.1)}}
+
+  .card{
+    position:relative;z-index:2;width:min(720px,100%);
+    padding:34px 26px 26px;text-align:center;
+    background:linear-gradient(160deg,rgba(7,13,18,.97),rgba(3,7,19,.90));
+    border-radius:18px;backdrop-filter:blur(6px);
+    box-shadow:0 0 24px rgba(0,255,141,.08),0 0 50px rgba(255,42,77,.05),inset 0 0 30px rgba(25,243,255,.06);
+  }
+  .card::before{ /* animated gradient border */
+    content:"";position:absolute;inset:-0;border-radius:18px;pointer-events: none;
+    background:repeating-linear-gradient(0deg,rgba(0,255,141,.012) 0 1px,transparent 1px 3px);
+    opacity: .7;
+  }
+  .card::after{ /* scanlines */
+    content:"";position:absolute;inset:0;border-radius:18px;pointer-events:none;
+    background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px);
+  }
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .card::before{aspect-ratio:auto}
+
+  .rule{color:var(--green);letter-spacing:2px;text-shadow:0 0 8px var(--green);font-size:15px;overflow:hidden;white-space:nowrap}
+  .rule.alt{color:var(--red);text-shadow:0 0 8px var(--red)}
+
+  .title{
+    margin:14px 0 4px;font-size:clamp(30px,7vw,54px);font-weight:900;letter-spacing:4px;
+    font-family:Impact,Haettenschweiler,"Arial Black",sans-serif;
+  }
+  .title .t{color:var(--red);text-shadow:0 0 14px var(--red),0 0 32px rgba(255,42,77,.6)}
+  .title .l{color:var(--white);text-shadow:0 0 14px #fff,0 0 30px rgba(255,255,255,.5)}
+  .glitch{position:relative;display:inline-block}
+  .glitch::before,.glitch::after{
+    content:attr(data-t);position:absolute;left:0;top:0;width:100%;overflow:hidden;
+  }
+  .glitch::before{color:var(--cyan);transform:translateX(-2px);clip-path:inset(0 0 60% 0);animation:g1 2.6s infinite steps(1)}
+  .glitch::after{color:var(--green);transform:translateX(2px);clip-path:inset(60% 0 0 0);animation:g2 3.1s infinite steps(1)}
+  @keyframes g1{0%,88%{opacity:0}90%{opacity:1;transform:translate(-4px,1px)}94%{opacity:1;transform:translate(3px,-1px)}100%{opacity:0}}
+  @keyframes g2{0%,80%{opacity:0}82%{opacity:1;transform:translate(4px,-1px)}87%{opacity:1;transform:translate(-3px,1px)}100%{opacity:0}}
+
+  .subtitle{
+    margin:8px 0 14px;font-size:clamp(14px,3.4vw,20px);font-weight:700;letter-spacing:2px;
+    background:linear-gradient(90deg,var(--green),var(--cyan),var(--violet),var(--red),var(--green));
+    background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:flow 5s linear infinite;
+  }
+  @keyframes flow{to{background-position:300% 0}}
+
+  .tagline{color:var(--cyan);font-size:14px;min-height:20px;text-shadow:0 0 8px rgba(25,243,255,.7)}
+  .tagline::after{content:"▌";animation:blink 1s steps(1) infinite;margin-left:2px}
+  @keyframes blink{50%{opacity:0}}
+
+  .badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0}
+  .badge{
+    font-size:12px;letter-spacing:1px;padding:5px 12px;border-radius:999px;
+    border:1px solid currentColor;background:rgba(255,255,255,.03);
+    animation:pulse 2.4s ease-in-out infinite;
+  }
+  .badge:nth-child(1){color:var(--green)}
+  .badge:nth-child(2){color:var(--red);animation-delay:.4s}
+  .badge:nth-child(3){color:var(--cyan);animation-delay:.8s}
+  .badge:nth-child(4){color:var(--violet);animation-delay:1.2s}
+  @keyframes pulse{50%{box-shadow:0 0 14px currentColor}}
+
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 18px}
+  .stat{border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:10px 4px;background:rgba(255,255,255,.03)}
+  .stat b{display:block;font-size:22px;color:var(--green);text-shadow:0 0 10px var(--green)}
+  .stat span{font-size:11px;color:#9fb3bd;letter-spacing:1px}
+
+  .contacts{display:grid;gap:10px;margin:8px 0 16px}
+  .btn{
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    padding:11px 14px;border-radius:10px;text-decoration:none;font-weight:700;letter-spacing:1px;
+    color:var(--c);border:1px solid var(--c);background:rgba(255,255,255,.03);
+    transition:.25s;font-size:15px;
+  }
+  .btn:hover{background:var(--c);color:#02060a;box-shadow:0 0 22px var(--c);transform:translateY(-2px)}
+  .btn .ic{font-size:18px}
+
+  .owner{margin-top:6px;font-size:clamp(18px,4.5vw,26px);font-weight:900;letter-spacing:3px}
+  .owner .r{color:var(--red);text-shadow:0 0 12px var(--red)}
+  .owner .w{color:var(--white);text-shadow:0 0 12px #fff}
+
+  .foot{margin-top:14px;color:var(--green);font-size:12px;text-shadow:0 0 6px var(--green)}
+  .powered{margin-top:10px;font-size:clamp(16px,4vw,22px);font-weight:900;letter-spacing:3px}
+  .powered .r{color:var(--red);text-shadow:0 0 12px var(--red)}
+  .powered .w{color:var(--white);text-shadow:0 0 12px #fff}
+
+  .corner{position:absolute;width:18px;height:18px;border:2px solid var(--cyan);filter:drop-shadow(0 0 4px var(--cyan))}
+  .tl{top:10px;left:10px;border-right:0;border-bottom:0}
+  .tr{top:10px;right:10px;border-left:0;border-bottom:0}
+  .bl{bottom:10px;left:10px;border-right:0;border-top:0}
+  .br{bottom:10px;right:10px;border-left:0;border-top:0}
+</style>
+</head>
+<body>
+<canvas id="rain"></canvas>
+
+<div class="card">
+  <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+
+  <div class="rule">♡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━♡</div>
+
+  <div class="title">
+    <span class="glitch t" data-t="🆃🅷🅴 🆃🅴">🆃🅷🅴 🆃🅴</span><span class="glitch l" data-t="🅲🅷 🅻🅾🆁🅳🆂">🅲🅷 🅻🅾🆁🅳🆂</span>
+  </div>
+
+  <div class="subtitle">¤ = ~ ͲᎡϴᎫᎪΝ ᎻϴᎡՏᎬ ႮᏢϴΝ ᎠᎬᏟᎡᎽᏢͲᏆϴΝ ~ = ¤</div>
+  <div class="subtitle" style="margin-top:-6px">░▒▓█►─═ קгє๓เย๓ รςгเקt ═─◄█▓▒░</div>
+
+  <div class="tagline" id="tag"></div>
+
+  <div class="badges">
+    <span class="badge">● ONLINE</span>
+    <span class="badge">⚡ PREMIUM</span>
+    <span class="badge">🔒 ENCRYPTED</span>
+    <span class="badge">✔ VERIFIED</span>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b data-n="99">0</b><span>UPTIME %</span></div>
+    <div class="stat"><b data-n="1500">0</b><span>USERS</span></div>
+    <div class="stat"><b data-n="24">0</b><span>SUPPORT /7</span></div>
+  </div>
+
+  <div class="owner"><span class="r">€ɌɆ₳₮ɆƉ Ƀ¥ ɃɌ₳⩔Ɨ₦</span></div>
+  <div class="subtitle" style="margin-top:6px">山乇 卂尺乇 ㄥ乇Ꮆ丨ㄖ几</div>
+
+  <div class="owner"><span class="r">●▬ൠൠ▬Ø₩₦ɆɌ</span> <span class="w">ƉɆ₮₳ƗⱠ$▬ൠൠ▬●</span></div>
+
+  <div class="contacts">
+    <a class="btn" style="--c:var(--cyan)" href="tel:0701912357"><span class="ic">📞</span>ƜϦ♬Ƭន♬ᖰᖰ ⩎⩏៣ᖲ៩Ʀ 0701912357</a>
+    <a class="btn" style="--c:var(--green)" href="#"><span class="ic">✈</span>tєlєﻮгค๓ @ɓɾαѵเ_ɳ</a>
+    <a class="btn" style="--c:var(--violet)" href="#"><span class="ic">◎</span>ꀤꈤꌗ꓄ꍏꁅꋪꍏꎭ @ᵗᵒᵖ_ᵗʰʳⁱˡˡᵉ.ʳ</a>
+    <a class="btn" style="--c:var(--red)" href="#"><span class="ic">⌥</span>Ꮆ丨ㄒ卄凵乃 @ ᏴᎡᎪᏙᏆΝ-ᏞᎪᏴ</a>
+  </div>
+
+  <div class="foot">enjoy &nbsp;•&nbsp; copyright ©2026</div>
+  <div class="powered"><span class="r">🅿🅾🆆🅴🆁🅳</span> <span class="w">🅱🆈 🅱🆁🅰🆅🅸🅽</span></div>
+
+  <div class="rule alt" style="margin-top:16px">♡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━♡</div>
+</div>
+
+<script>
+/* matrix rain background */
+const c=document.getElementById('rain'),x=c.getContext('2d');
+let w,h,cols,drops;
+function size(){w=c.width=innerWidth;h=c.height=innerHeight;cols=Math.floor(w/16);drops=Array(cols).fill(0).map(()=>Math.random()*h/16)}
+size();addEventListener('resize',size);
+const chars="01アイウエオカキクケコ{}<>/\\;$#@ʘ░▒▓";
+setInterval(()=>{
+  x.fillStyle="rgba(2,6,10,.12)";x.fillRect(0,0,w,h);
+  x.font="14px monospace";
+  for(let i=0;i<cols;i++){
+    x.fillStyle=Math.random()>.97?"#19f3ff":"#00ff8d";
+    x.fillText(chars[Math.floor(Math.random()*chars.length)],i*16,drops[i]*16);
+    if(drops[i]*16>h&&Math.random()>.975)drops[i]=0;
+    drops[i]++;
+  }
+},60);
+
+/* typing tagline */
+const lines=["> initializing secure channel...","> access granted. welcome, operator.","> premium script loaded.","> stay sharp. stay legendary."];
+const tag=document.getElementById('tag');let li=0,ci=0,del=false;
+(function type(){
+  const s=lines[li];
+  tag.textContent=s.slice(0,ci);
+  if(!del&&ci<s.length){ci++;setTimeout(type,55)}
+  else if(!del){del=true;setTimeout(type,1400)}
+  else if(ci>0){ci--;setTimeout(type,25)}
+  else{del=false;li=(li+1)%lines.length;setTimeout(type,300)}
+})();
+
+/* count-up stats */
+document.querySelectorAll('.stat b').forEach(el=>{
+  const n=+el.dataset.n;let v=0;const step=Math.max(1,Math.ceil(n/80));
+  const t=setInterval(()=>{v=Math.min(n,v+step);el.textContent=v+(n>=1000?"+":"");if(v>=n)clearInterval(t)},25);
+});
+</script>
+</body>
+</html>
